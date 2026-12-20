@@ -57,6 +57,8 @@ type Services struct {
 	settings Settings
 	events   []Event
 	seen     map[string]bool
+	auth     adminAuth
+	attempts map[string]*loginAttempt
 	Mock     *ecomdrive.Mock
 }
 

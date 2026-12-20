@@ -15,10 +15,16 @@ in Settings.
 Requires Go 1.27+ (Node is *not* needed to run — the UI is server-rendered).
 
 ```bash
-cp .env.example .env
+cp .env.example .env   # set ESHOPDRIVE_ADMIN_PASSWORD (first boot creates admin)
 go run . key:generate
 go run . serve            # http://127.0.0.1:8000
 ```
+
+The panel is behind an **admin login** (username `admin`): on first boot the
+account is created from `ESHOPDRIVE_ADMIN_PASSWORD` in `.env` and only a
+bcrypt hash is stored (`storage/app/auth.json`, 0600, gitignored) — remove
+the env value afterwards. Change the password anytime in Settings. Webhook
+receivers stay public (HMAC signature is their auth).
 
 Open http://127.0.0.1:8000 — dashboard, products, new order, tracking,
 customer history, delivery locations, change feed, webhook events, OTP,

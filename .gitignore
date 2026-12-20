@@ -23,6 +23,7 @@ Thumbs.db
 # eshopdrive local data (settings contain secrets — never commit)
 /storage/app/settings.json
 /storage/app/events.json
+/storage/app/auth.json
 /storage/framework/sessions/*
 !/storage/framework/sessions/.gitignore
 /eshopdrive

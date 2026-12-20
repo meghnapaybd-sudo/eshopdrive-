@@ -10,12 +10,19 @@
 ```bash
 git clone https://github.com/meghnapaybd-sudo/eshopdrive-.git
 cd eshopdrive-
-cp .env.example .env
+cp .env.example .env      # set ESHOPDRIVE_ADMIN_PASSWORD for first boot
 go run . key:generate     # sets APP_KEY in .env (keep secret, never commit)
 go run . serve            # http://127.0.0.1:8000  (health: /up)
 ```
 Custom port: `go run . serve --port=8080`.
 Production binary: `go build -o eshopdrive . && ./eshopdrive serve --port=8000`.
+
+Login: username `admin`, password from `ESHOPDRIVE_ADMIN_PASSWORD` (first
+boot stores only its bcrypt hash in `storage/app/auth.json`, 0600; remove the
+env value after). 5 failed logins lock the IP+username for 15 minutes.
+Change password in Settings. All UI routes require login; `/webhooks/*`
+stay public with HMAC auth; `/api/version` is public (app name + framework
+version only).
 
 First open = **mock/demo mode** (badge "MOCK / DEMO"): demo products, KPI,
 demo order `INV-DEMO-001` / phone `01712345678` for tracking. Nothing real
@@ -40,6 +47,6 @@ Received events appear under **Webhook Events** in the UI.
 
 ## Tests
 ```bash
-go test ./...   # 10 tests: client vs mock, webhook HMAC, feature pages
+go test ./...   # 16 tests: client vs mock, webhook HMAC, auth, feature pages
 go vet ./...
 ```

@@ -9,7 +9,8 @@ EcomDrive External API. Read README.md + docs/HANDOFF.md first.
 - `handlers/webhooks/` — webhook receivers (Bare routes, signature = auth)
 - `services/` — settings + webhook-event JSON store (storage/app, 0600)
 - `routes/` — web.go (UI), api.go (/api/version), webhooks.go (Bare)
-- `bootstrap/app.go` — app options (no DB, no auth, no Inertia)
+- `bootstrap/app.go` — app options (no DB, no Inertia)
+- Auth: single admin (`admin`), bcrypt hash in `storage/app/auth.json` (0600, gitignored, NEVER commit), first boot from `ESHOPDRIVE_ADMIN_PASSWORD`; `handlers/admin/auth.go` + `services/auth.go`; webhooks stay public (HMAC), `/api/version` public
 - `tests/feature/` — HTTP feature tests; `ecomdrive/*_test.go` — client tests
 
 ## Commands

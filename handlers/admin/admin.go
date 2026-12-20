@@ -63,7 +63,7 @@ pre{background:#0d1b16;color:#a9dfbf;padding:12px;border-radius:8px;overflow-x:a
 .ok{background:#eafaf1;border:1px solid #a9dfbf;color:#14532d;padding:12px;border-radius:8px;margin-bottom:14px}
 h1{font-size:22px;margin:4px 0 14px}h2{font-size:17px;margin:0 0 10px}
 </style></head><body>
-<header><span class="brand">eshopdrive</span><span class="badge ` + modeClass + `">` + mode + `</span></header>
+<header><span class="brand">eshopdrive</span><span style="display:flex;gap:10px;align-items:center"><span class="badge ` + modeClass + `">` + mode + `</span><form method="POST" action="/logout" style="margin:0">` + csrf(r) + `<button type="submit" style="margin:0;padding:6px 14px;background:#922b21">Logout</button></form></span></header>
 <nav>` + links.String() + `</nav>
 <main>` + body + `</main></body></html>`
 	return web.HTML(page)
@@ -175,7 +175,12 @@ func Settings(r *web.Request) *web.Response {
 <button type="submit">Save</button></form>
 <p class="muted">Secrets are stored server-side only (storage/app/settings.json, 0600) and never shown in full again.
 Get API key + businessId from EcomDrive: Settings &gt; App Integration &gt; External API.
-Webhook endpoints to register in EcomDrive: <code>POST /webhooks/ecomdrive</code> and <code>POST /webhooks/autocall</code> on this app's public HTTPS URL.</p></div>`
+Webhook endpoints to register in EcomDrive: <code>POST /webhooks/ecomdrive</code> and <code>POST /webhooks/autocall</code> on this app's public HTTPS URL.</p></div>
+<div class="card"><h2>Change admin password</h2><form method="POST" action="/settings/password">` + csrf(r) + `
+<label>Current password</label><input name="current_password" type="password" autocomplete="current-password" required>
+<label>New password (min 12 characters)</label><input name="new_password" type="password" autocomplete="new-password" required>
+<label>Confirm new password</label><input name="confirm_password" type="password" autocomplete="new-password" required>
+<button type="submit">Change password</button></form></div>`
 	return layout(r, "Settings", body)
 }
 

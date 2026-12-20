@@ -11,7 +11,7 @@ import (
 )
 
 func TestDashboardAndPagesRenderInMockMode(t *testing.T) {
-	client := tests.New(t)
+	client := tests.Login(tests.New(t))
 	for _, path := range []string{"/", "/products", "/orders/new", "/tracking",
 		"/customer", "/delivery", "/changes", "/events", "/otp", "/autocall", "/settings"} {
 		client.Get(path).AssertOK()
@@ -22,7 +22,7 @@ func TestDashboardAndPagesRenderInMockMode(t *testing.T) {
 }
 
 func TestWebhookReceiverVerifiesAndDedupes(t *testing.T) {
-	client := tests.New(t)
+	client := tests.Login(tests.New(t))
 	// Configure a webhook secret through settings.
 	client.Post("/settings", url.Values{
 		"mode": {"mock"}, "webhook_secret": {"whsec-feature"},

@@ -1,6 +1,6 @@
 # Architecture — eshopdrive
 
-Laravel Go app (go.laravel.com v0.4.0). No DB, no auth, no Inertia:
+Laravel Go app (go.laravel.com v0.4.0). No DB, no Inertia. Single-admin session auth (bcrypt hash in `storage/app/auth.json`, login lockout) protects all UI routes; webhooks are public with HMAC auth:
 server-rendered HTML keeps it one static Go binary, fast and simple.
 
 ## Packages

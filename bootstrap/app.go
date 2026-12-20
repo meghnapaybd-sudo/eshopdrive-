@@ -10,7 +10,7 @@ import (
 )
 
 // eshopdrive is a standalone EcomDrive integration panel. It needs no
-// database: settings + webhook events live in storage/app JSON files, and
+// database: settings + webhook events + admin auth hash live in storage/app JSON files, and
 // the admin UI is server-rendered (no Node build step to run it).
 func Options() laravel.Options {
 	return laravel.Options{
